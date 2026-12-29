@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="428" viewBox="0 0 1200 428" role="img" aria-labelledby="title desc">
+<title id="title">Tallyspoke • Seven days of generated usage</title>
+<desc id="desc">838,200 total tokens. Stacked bars show daily usage by agent from oldest to newest. Codex accounts for 422,400 tokens, Claude Code 267,960 and Gemini CLI 147,840.</desc>
+<defs>
+  <linearGradient id="base" x2="1" y2="0.6"><stop stop-color="#222228"/><stop offset="1" stop-color="#0d0d10"/></linearGradient>
+  <pattern id="grid" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#eee" opacity=".13"/></pattern>
+</defs>
+<rect width="1200" height="428" fill="url(#base)"/>
+<rect width="1200" height="428" fill="url(#grid)"/>
+<g fill="#f2f1ed" font-family="DejaVu Sans, sans-serif">
+  <g transform="translate(52 35) scale(.47) skewX(-12)">
+    <path d="M0 0h92v16H0zM12 26h13v48H12zM34 26h13v48H34z"/>
+    <path fill="#ad8aff" d="M56 26h13v33H56z"/><path fill="#ff666d" d="M78 26h13v19H78z"/>
+  </g>
+  <text x="110" y="64" font-size="30" font-weight="bold" letter-spacing="-1">Tallyspoke</text>
+  <text x="1148" y="60" text-anchor="end" font-size="16" letter-spacing="2" fill="#c0bfc9">DEMO DATA   /   7 DAYS</text>
+  <path stroke="#48484e" d="M48 100H1152M48 332H1152"/>
+  <text x="48" y="161" fill="#c0bfc9" font-size="17" letter-spacing="2">TOTAL TOKENS</text>
+  <text x="42" y="245" font-size="89" letter-spacing="-5" font-weight="bold">838,200</text>
+  <text x="50" y="293" font-size="22" fill="#c0bfc9">$1.79 estimated API cost</text>
+  <g transform="translate(534 309) scale(1 -1.15)">
+    <path fill="#ad8aff" d="M0 0h66v35.2H0zM91 0h66v91.52H91zM182 0h66v70.4H182zM273 0h66v49.28H273zM364 0h66v28.16H364zM455 0h66v84.48H455zM546 0h66v63.36H546z"/>
+    <path fill="#ff666d" d="M0 37.2h66v13.86H0zM91 93.52h66v46.2H91zM182 72.4h66v27.72H182zM273 51.28h66v60.06H273zM364 30.16h66v41.58H364zM455 86.48h66v23.1H455zM546 65.36h66v55.44H546z"/>
+    <path fill="#7bd2ee" d="M0 53.06h66v31.68H0zM91 141.72h66v18.48H91zM182 102.12h66v34.32H182zM273 113.34h66v21.12H273zM364 73.74h66v7.92H364zM455 111.58h66v23.76H455zM546 122.8h66v10.56H546z"/>
+  </g>
+  <g font-size="21">
+    <path fill="#ad8aff" d="M50 373h14v14H50z"/><text x="79" y="387">Codex   ·   422,400</text>
+    <path fill="#ff666d" d="M423 373h14v14H423z"/><text x="452" y="387">Claude Code   ·   267,960</text>
+    <path fill="#7bd2ee" d="M862 373h14v14H862z"/><text x="891" y="387">Gemini CLI   ·   147,840</text>
+  </g>
+</g>
+</svg>

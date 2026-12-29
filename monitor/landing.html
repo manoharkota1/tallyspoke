@@ -1,0 +1,24 @@
+<section id="landing">
+  <div class="intro">
+    <div class="introText">
+      <div class="eyebrow">CODEX &nbsp; / &nbsp; CLAUDE CODE &nbsp; / &nbsp; GEMINI CLI</div>
+      <h1>See where your<br>tokens go.</h1>
+      <p>Open session files to explore usage, compare models and estimate API costs. Your files stay in this browser.</p>
+      <div class="tools"><button id="choose">Open session files &nbsp; ↗</button><a href="index.html">Read CLI exports →</a></div>
+      <input hidden type="file" id="transcripts" multiple accept=".json,.jsonl">
+      <p id="fileMessage" role="status"></p>
+    </div>
+    <svg aria-hidden="true" viewBox="-210 -210 420 420" class="orbit">
+      <defs><linearGradient id="alloy" x2="0.85" y2="1"><stop stop-color="#ff636d"/><stop offset=".48" stop-color="#f3c6f9"/><stop offset="1" stop-color="#8955ff"/></linearGradient></defs>
+      <g fill="none" stroke="url(#alloy)" stroke-width="1.8"><!-- rings --></g>
+    </svg>
+  </div>
+  <div class="choices">
+    <section><h2>Find your sessions</h2><p>Choose JSON or JSONL files, up to 32 MiB together. Select one agent per file.</p>
+    <details><summary>Common file locations</summary>
+    <p>Codex · <code>~/.codex/sessions/</code><br>Claude Code · <code>~/.claude/projects/</code><br>Gemini CLI · <code>~/.gemini/tmp/</code> under chats</p>
+    </details></section>
+    <section><h2>Monitor live usage</h2><p>With Node.js 24, run this in the extracted Tallyspoke folder. It checks the three default session directories and keeps history in local SQLite.</p>
+    <code>node monitor/start.js --auto</code></section>
+  </div>
+</section>

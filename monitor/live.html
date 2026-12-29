@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overview · Tallyspoke</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="live.css">
+<a class="skip" href="#title" id="skip">Skip to dashboard</a>
+<header><strong class="brand"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor" transform="skewX(-14) translate(5 0)"><path d="M0 4h26v5H0zM4 12h5v16H4zM12 12h5v16h-5zM20 12h5v9h-5z"/></g></svg>Tallyspoke</strong><nav aria-label="Dashboard">
+    <a href="#overview">Overview</a><a href="#sessions">Sessions</a><a href="#analytics">Analytics</a><a href="#costs">Costs</a><a href="#settings">Settings</a>
+  </nav>
+  <div class="tools"><button id="commands" aria-label="Open command palette">Search <kbd>⌘ K</kbd></button>
+  <button id="imports">Import</button></div></header>
+<main>
+
+  <div class="toolbar">
+    <div><h1 id="title" tabindex="-1">Overview</h1><div class="sync"><small id="state">Connecting…</small><span id="status"></span></div></div>
+    <div class="tools">
+      <select id="project" aria-label="Project"><option value="">All projects</option></select>
+      <select id="agent" aria-label="Agent"><option value="">All agents</option><option>Codex</option><option>Claude Code</option><option>Gemini CLI</option></select>
+      <select id="range" aria-label="Date range"><option value="7">7 days</option><option value="30">30 days</option><option value="90">90 days</option><option value="24h">Last 24 hours</option><option value="0">All time</option><option value="custom">Custom dates</option></select>
+      <button id="export">Export</button><button id="pause">Pause view</button>
+    </div>
+  </div>
+  <div id="dates" hidden><label>From <input type="date" id="from"></label> <label>To <input type="date" id="to"></label></div>
+  <p id="dateError" role="alert"></p><p id="notice" role="alert"></p>
+  <aside id="setup" role="status" hidden>
+    <strong id="setupTitle"></strong>
+    <p id="setupHint"></p>
+    <span>Check your setup in another terminal with <code>tallyspoke doctor</code> or <code>npm run doctor</code> from source. Include the same folder flags.</span>
+  </aside>
+  <div class="overview" id="summary">
+    <div id="context" hidden>
+      <div class="instrument"><canvas id="dial" aria-hidden="true"></canvas>
+        <div><strong id="percent"></strong><small>Used</small></div>
+      </div>
+      <div class="scale">
+        <h2>Latest context</h2>
+        <div class="reading"><span>Context used</span><strong id="used"></strong></div>
+        <div class="reading"><span>Context limit</span><strong id="capacity"></strong></div>
+        <p id="remaining"></p><p id="caption"></p>
+      </div>
+    </div>
+    <section id="metrics" aria-label="Selected period"></section>
+  </div>
+  <p id="comparison"></p>
+  <div id="insights" hidden>
+    <article>
+      <div class="toolbar"><h2>Usage over time</h2><select id="measure" aria-label="Timeline metric"><option>Tokens</option><option>Cost</option><option>Sessions</option></select></div>
+      <div id="timeline" role="group" aria-label="Timeline. Use arrow keys to explore."></div><p id="readout" role="status"></p>
+    </article>
+    <article>
+      <div class="toolbar"><div><h2>Activity</h2><p>Last 365 days · UTC</p></div><select id="heatMetric" aria-label="Activity metric"><option>Tokens</option><option>Cost</option><option>Sessions</option></select></div>
+      <p class="keys">Use the arrow keys to explore days. Select a date to inspect it.</p><div class="scroll"><div id="heat" role="group" aria-label="Daily activity. Use arrow keys to move, Enter to select a day."></div></div>
+      <div class="toolbar"><p id="heatInfo" role="status"></p><div class="key">Less <i></i><i></i><i></i><i></i><i></i> More</div></div>
+    </article>
+  </div>
+  <article id="sessionPanel" hidden>
+    <div class="toolbar"><h2>Sessions in range</h2><select id="sessionSort" aria-label="Session order"><option>Most recent</option><option>Most tokens</option><option>Highest cost</option></select></div>
+    <p id="sessionInfo"></p><div id="sessionList"></div><button id="moreSessions">Show more</button>
+  </article>
+  <div class="columns" id="panels">
+  <article id="activity">
+    <div class="toolbar">
+      <h2>Daily usage</h2><button id="switch">Chart</button>
+      <ul id="agents" aria-label="Agent colors"></ul>
+    </div>
+    <div class="row-head" id="sortHead" role="group" aria-label="Sort daily usage"><button aria-pressed="true" data-sort="date">Date ↓</button><span>Token mix</span><button aria-pressed="false" data-sort="tokens">Tokens</button><button aria-pressed="false" data-sort="cost">Cost</button></div>
+    <div id="dayChart" hidden></div>
+    <p id="empty" hidden>No usage for this selection. Try All time, All agents and All projects.</p>
+    <div id="days"></div><button id="moreDays" hidden>Show more days</button>
+    <div id="sumrow"></div><p id="partial" hidden>* Cost excludes unpriced tokens.</p>
+  </article>
+  <article id="costPanel">
+    <div class="toolbar"><h2>Estimated API cost</h2><small>USD · Standard text rates</small></div>
+    <div id="amounts"></div>
+    <p id="coverage"></p>
+    <div class="toolbar">
+      <div><label for="budget">Monthly budget</label><p>All projects and agents · UTC</p></div>
+      <button id="edit">Edit budget</button>
+      <form id="limit" hidden><span>$</span> <input id="budget" type="number" min="0.01" step="0.01" max="999999.99" placeholder="Off" aria-label="Monthly budget in US dollars"> <button>Apply</button><button type="button" id="cancel">Cancel</button></form>
+    </div>
+    <progress id="bar" aria-label="Monthly budget used" max="1" value="0"></progress>
+    <p id="alert" role="status"></p>
+    <div id="forecast"></div><details id="rates"><summary>Pricing assumptions</summary>
+      <p>Rates reviewed 29 Dec 2026 apply to all dates. These are standard text API estimates. Subscriptions, long-context premiums, storage, tools and taxes may change your bill. Cache savings include write costs.</p>
+      <p>Alerts appear here at 80% and 100%. They do not stop usage. Clear the field and apply to disable. Changes last until you reload.</p>
+    </details>
+  </article>
+
+  </div>
+  <article id="projects" hidden>
+    <div class="toolbar"><h2>Projects</h2>
+      <select id="projectSort" aria-label="Rank projects by"><option value="cost">Highest cost</option><option value="tokens">Most tokens</option></select>
+    </div>
+    <p id="projectNote"></p>
+    <div id="projectList"></div>
+    <div id="aliasTools" hidden>
+      <label for="alias">Name this project for this tab</label>
+      <form id="aliasForm"><input id="alias" maxlength="36" placeholder="Project name" autocomplete="off"><button>Apply</button></form>
+    </div>
+    <p id="lookup"></p>
+  </article>
+  <article id="models" hidden>
+    <div class="toolbar"><h2>Model comparison</h2>
+      <select id="modelSort" aria-label="Rank models by"><option value="cost">Highest cost</option><option value="tokens">Most tokens</option><option value="unit">Highest cost per 1M</option></select>
+    </div>
+    <p id="driver"></p>
+    <div id="modelList"></div>
+    <p class="keys">Cost per 1M uses the observed mix of input, cache and output tokens. It changes with the workload. * Partial estimate. A dash means data is unavailable.</p>
+  </article>
+  <article id="review" hidden>
+    <div class="toolbar"><h2>Spending insights</h2><button id="inspect">Review sessions →</button></div>
+    <div id="advice"></div>
+  </article>
+  <article id="preferences" hidden>
+    <h2>Display preferences</h2>
+    <label>Row spacing <select id="density"><option>Comfortable</option><option>Compact</option></select></label>
+    <label><input type="checkbox" id="motion"> Reduce motion</label>
+    <label><input type="checkbox" id="privacy"> Hide session identifiers</label>
+    <p>Display preferences are stored in this browser when available. No transcripts are saved in browser storage.</p>
+    <h2>Shortcuts</h2>
+    <label><input type="checkbox" id="noKeys"> Disable single-key shortcuts</label>
+    <p>Ctrl or ⌘ + K opens commands. Press 1–5 to switch pages, E to export, I to import, and Escape to close a dialog.</p>
+    <h2>Data source</h2><p id="source"></p>
+  </article>
+  <dialog id="palette" aria-labelledby="commandTitle"><form method="dialog"><button aria-label="Close commands">Close</button></form><h2 id="commandTitle">Commands</h2><input type="search" id="query" placeholder="Search pages and actions" aria-label="Search commands"><div id="matches"></div></dialog>
+  <dialog id="downloads" aria-labelledby="exportTitle">
+    <form method="dialog"><button>Close</button></form>
+    <h2 id="exportTitle">Export selected usage</h2>
+    <canvas id="preview" width="1200" height="630" role="img"></canvas>
+    <p id="scope" aria-live="polite"></p>
+    <fieldset>
+      <legend>Include in PNG and copied text</legend>
+      <label><input type="checkbox" id="shareDates"> Dates</label>
+      <label><input type="checkbox" id="shareCost"> Cost</label>
+      <label><input type="checkbox" id="shareAgents"> Agent names</label>
+    </fieldset>
+    <div class="tools"><button id="png">Save PNG</button><button id="copy">Copy totals</button></div>
+    <div class="csvExport">
+      <p id="csvNote">CSV always includes UTC dates, agents, models, token counts and available cost estimates. Keep it private.</p>
+      <button id="csv" aria-describedby="csvNote">Download CSV</button>
+    </div>
+  </dialog>
+  <div id="toast" role="status"></div><div id="tip" hidden></div>
+  <footer>Dates use UTC. Expand a day for provider totals. Pausing the view leaves collection running. Stop the collector with Ctrl+C in your terminal.</footer>
+</main>
+<script src="gauge.js"></script>
+<script src="pricing.js"></script>
+<script src="analytics.js"></script>
+<script src="views.js"></script>
+<script src="live.js"></script>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "tallyspoke",
+  "version": "0.1.0-beta.1",
+  "description": "Local token usage and cost reports for Codex, Claude Code and Gemini CLI",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/manoharkota1/tallyspoke.git"
+  },
+  "type": "commonjs",
+  "engines": { "node": ">=24" },
+  "bin": { "tallyspoke": "bin/tallyspoke.js" },
+  "scripts": {
+    "start": "node bin/tallyspoke.js",
+    "doctor": "node bin/tallyspoke.js doctor",
+    "test": "node --test"
+  },
+  "files": [
+    "bin/tallyspoke.js",
+    "monitor/*.js",
+    "monitor/live.html",
+    "monitor/live.css",
+    "monitor/README.md",
+    "app.js", "usage.js", "gauge.js", "index.html", "style.css",
+    "fonts/*.woff2", "fonts/OFL.txt", "PRIVACY.md", "SECURITY.md"
+  ]
+}

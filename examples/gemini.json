@@ -1,0 +1,12 @@
+{
+  "stats": {
+    "models": {
+      "model": {
+        "tokens": {
+          "prompt": 142748, "candidates": 909, "total": 146538,
+          "cached": 105046, "thoughts": 2881, "tool": 0
+        }
+      }
+    }
+  }
+}

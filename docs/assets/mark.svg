@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Tallyspoke">
+  <path fill="#101013" d="M0 0h128v128H0z"/>
+  <g transform="translate(26 27) skewX(-12)">
+    <path fill="#f2f1ed" d="M0 0h92v16H0zM12 26h13v48H12zM34 26h13v48H34z"/>
+    <path fill="#ad8aff" d="M56 26h13v33H56z"/>
+    <path fill="#ff666d" d="M78 26h13v19H78z"/>
+  </g>
+</svg>

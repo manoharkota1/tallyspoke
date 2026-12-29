@@ -1,0 +1,12 @@
+*.jsonl
+.env*
+.DS_Store
+node_modules/
+
+*.sqlite*
+.test-history-*/
+history.html
+
+__pycache__/
+*.tgz
+tallyspoke-demo.html

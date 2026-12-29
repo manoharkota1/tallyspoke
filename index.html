@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Tallyspoke | Token usage</title>
+<link rel="stylesheet" href="style.css">
+<header><strong class="brand"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor" transform="skewX(-14) translate(5 0)"><path d="M0 4h26v5H0zM4 12h5v16H4zM12 12h5v16h-5zM20 12h5v9h-5z"/></g></svg>Tallyspoke</strong><small>Offline</small></header>
+<main>
+  <div class="toolbar">
+    <div><h1>Import usage</h1><p id="status" role="status"></p></div>
+    <div class="tools"><select hidden id="provider" aria-label="Agent"></select><button hidden id="clear">Clear</button> <button id="open">Open files</button></div>
+    <input hidden type="file" multiple id="file" accept=".jsonl,.json,.txt">
+  </div>
+  <p class="hint">Open JSON or JSONL exports from Codex, Claude Code or Gemini CLI. Files stay in your browser. Use codex exec --json, Claude Code --output-format json or Gemini CLI --output-format json.</p>
+  <p id="notice" role="alert"></p>
+  <div class="overview" id="totals" hidden>
+    <div id="context" hidden></div>
+    <section id="metrics" aria-label="Totals"></section>
+  </div>
+  <article hidden id="chart">
+    <div class="toolbar"><h2>Usage breakdown</h2>
+      <select id="order" aria-label="Sort turns"><option>File order</option><option>Largest first</option></select>
+    </div>
+    <ul class="legend">
+      <li>Uncached input</li><li>Cached input</li><li>Output</li>
+      <li id="unknown">Cache status unknown</li>
+    </ul>
+    <p>Expand a row for counts. Codex reports turns. Claude Code and Gemini CLI report whole runs.</p>
+    <div id="rows"></div>
+    <button hidden id="more">Show more</button>
+  </article>
+  <footer>Select JSON or JSONL exports together, up to 10 MiB total. Each successful import replaces the previous view. No uploads or saved history.</footer>
+</main>
+
+<script src="usage.js"></script>
+<script src="app.js"></script>
+</html>
